@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rain Window Gesture Drawing</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="window-stage" aria-label="웹캠 제스처로 비 오는 버스 창문 결로를 닦아내는 인터랙티브 캔버스">
+      <video id="camera" class="camera-feed" playsinline muted></video>
+
+      <canvas id="scene-canvas" class="scene-canvas"></canvas>
+      <canvas id="fog-canvas" class="fog-canvas"></canvas>
+      <canvas id="gesture-canvas" class="gesture-canvas"></canvas>
+
+      <section id="permission-panel" class="permission-panel" aria-live="polite">
+        <p class="eyebrow">Rain Window</p>
+        <h1>손끝으로 김 서린 창을 닦아내기</h1>
+        <p>
+          웹캠 권한을 허용한 뒤 검지로 천천히 선을 긋거나, 손바닥을 펴서 창문에 도장을 남겨보세요.
+        </p>
+        <button id="start-button" type="button">카메라 시작</button>
+      </section>
+
+      <aside class="status-strip" aria-live="polite">
+        <span id="tracking-status">대기 중</span>
+        <span id="sound-status">sound off</span>
+      </aside>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

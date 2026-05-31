@@ -1,0 +1,213 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #050505;
+  color: #f4f4f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background: #050505;
+}
+
+button {
+  border: 0;
+  font: inherit;
+}
+
+.window-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 17% 28%, rgb(196 196 196 / 0.2), transparent 10vw),
+    radial-gradient(circle at 77% 35%, rgb(255 255 255 / 0.13), transparent 13vw),
+    radial-gradient(circle at 50% 92%, rgb(236 236 236 / 0.12), transparent 20vw),
+    linear-gradient(145deg, #010101 0%, #111 48%, #040404 100%);
+}
+
+.window-stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 0 1px, transparent 1px 33%),
+    linear-gradient(rgb(255 255 255 / 0.08) 0 1px, transparent 1px 55%),
+    radial-gradient(ellipse at 48% 62%, transparent 0 42%, rgb(0 0 0 / 0.42) 72% 100%);
+  background-size:
+    34vw 100%,
+    100% 52vh,
+    100% 100%;
+  mix-blend-mode: screen;
+  opacity: 0.46;
+}
+
+.window-stage::after {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(90deg, rgb(255 255 255 / 0.12), transparent 11%, transparent 89%, rgb(0 0 0 / 0.54)),
+    linear-gradient(180deg, rgb(255 255 255 / 0.08), transparent 14%, rgb(0 0 0 / 0.36));
+  box-shadow: inset 0 0 12vw rgb(0 0 0 / 0.72);
+}
+
+.camera-feed {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scene-canvas,
+.fog-canvas,
+.gesture-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-canvas {
+  z-index: 0;
+}
+
+.fog-canvas {
+  z-index: 4;
+  filter: contrast(1.08) brightness(1.02);
+}
+
+.gesture-canvas {
+  z-index: 8;
+  pointer-events: none;
+}
+
+.permission-panel {
+  position: absolute;
+  left: clamp(18px, 4vw, 56px);
+  bottom: clamp(18px, 5vh, 56px);
+  z-index: 20;
+  width: min(430px, calc(100vw - 36px));
+  padding: 24px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 8px;
+  background: rgb(11 11 11 / 0.52);
+  backdrop-filter: blur(18px) saturate(0.72);
+  box-shadow: 0 24px 70px rgb(0 0 0 / 0.45);
+  transition:
+    opacity 420ms ease,
+    transform 420ms ease,
+    visibility 420ms ease;
+}
+
+.permission-panel.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: rgb(255 255 255 / 0.58);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.permission-panel h1 {
+  margin: 0 0 14px;
+  color: #f6f6f6;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.permission-panel p:not(.eyebrow) {
+  margin: 0;
+  color: rgb(255 255 255 / 0.76);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.permission-panel button {
+  min-height: 46px;
+  margin-top: 22px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 255 255 / 0.26);
+  border-radius: 6px;
+  color: #101010;
+  background: rgb(238 238 238 / 0.92);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+.permission-panel button:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.status-strip {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 18;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: rgb(255 255 255 / 0.66);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.status-strip span {
+  min-width: 86px;
+  padding: 7px 9px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.3);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+@media (max-width: 680px) {
+  .permission-panel {
+    padding: 20px;
+  }
+
+  .status-strip {
+    right: 10px;
+    left: 10px;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .status-strip span {
+    min-width: 74px;
+    padding-inline: 7px;
+    font-size: 0.66rem;
+  }
+}
